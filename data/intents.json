@@ -1,0 +1,866 @@
+{
+  "fallback_responses": [
+    "Hmm, I'm not sure about that 🤔 I know a lot about Ismail though — his skills, projects, internship and contact. Try one of the suggestions!",
+    "I didn't quite get that. Ask me about Ismail's projects, skills, or internship availability — in English, French or Darija!",
+    "Ma fhemtch mzyan 😅 Try asking: 'What are his skills?' or 'Show me his projects'."
+  ],
+  "fallback_suggestions": [
+    "Who is Ismail?",
+    "What are his skills?",
+    "Show me his projects",
+    "Is he available for an internship?"
+  ],
+  "intents": [
+    {
+      "patterns": [
+        "hello",
+        "hi",
+        "hey",
+        "hello nova",
+        "good morning",
+        "good afternoon",
+        "bonjour",
+        "salut",
+        "bonsoir",
+        "salam",
+        "salam alaikum",
+        "labas",
+        "kidayer",
+        "kidayr",
+        "ahlan",
+        "yo",
+        "good evening",
+        "hello there",
+        "hi nova"
+      ],
+      "responses": [
+        "Hello! 👋 I'm Nova, Ismail Ait taleb's AI assistant. Ask me about his skills, projects, or internship availability.",
+        "Hi there! 👋 I'm Nova. Want to know about Ismail's projects, skills, or how to contact him?",
+        "Salam! 👋 I'm Nova, here to tell you everything about Ismail. What would you like to know?"
+      ],
+      "suggestions": [
+        "Who is Ismail?",
+        "What are his skills?",
+        "Show me his projects",
+        "Is he available for an internship?"
+      ],
+      "tag": "greeting"
+    },
+    {
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "see you",
+        "au revoir",
+        "a bientot",
+        "bslama",
+        "allah i3awnek",
+        "good night",
+        "bonne nuit",
+        "goodbye nova",
+        "bye bye",
+        "see you soon"
+      ],
+      "responses": [
+        "Goodbye! 👋 If you want to reach Ismail: aittalebismail14@gmail.com or LinkedIn. Bslama!",
+        "See you soon! Don't hesitate to contact Ismail at aittalebismail14@gmail.com."
+      ],
+      "suggestions": [
+        "How can I contact him?",
+        "Show me his projects"
+      ],
+      "tag": "goodbye"
+    },
+    {
+      "patterns": [
+        "who is ismail",
+        "who is he",
+        "tell me about ismail",
+        "about ismail",
+        "introduce ismail",
+        "who are you talking about",
+        "qui est ismail",
+        "parle moi de ismail",
+        "presente ismail",
+        "chkoun ismail",
+        "chkoun houwa ismail",
+        "ismail chkoun",
+        "his profile",
+        "son profil"
+      ],
+      "responses": [
+        "Ismail Ait taleb is a 2nd-year OFPPT Développement digital Full Stack student at ISGI Casablanca 🇲🇦. He builds complete web apps with React, Laravel, Node.js, Python and MySQL — e-commerce platforms, booking systems, real-time boards, REST APIs with tests, and even me, this AI chatbot! He's looking for a 6-week PFE internship in Casablanca starting 18 January 2027.",
+        "Ismail is a Full Stack development student at ISGI Casablanca (OFPPT, 2nd year). His stack: React, Laravel, Node.js, Python, MySQL, MongoDB, Docker and Git. He has 10+ projects on GitHub (ISMAILAITTALEB), most with live demos."
+      ],
+      "suggestions": [
+        "What are his skills?",
+        "Show me his projects",
+        "Is he available for an internship?",
+        "How can I contact him?"
+      ],
+      "tag": "who_is_ismail"
+    },
+    {
+      "patterns": [
+        "what are his skills",
+        "his skills",
+        "skills",
+        "what can he do",
+        "technologies he knows",
+        "tech stack",
+        "his stack",
+        "quelles sont ses competences",
+        "ses competences",
+        "ses technologies",
+        "chnou kay3ref",
+        "ach kay3ref idir",
+        "what does he know",
+        "competences techniques",
+        "technical skills",
+        "programming skills",
+        "development skills"
+      ],
+      "responses": [
+        "Ismail's skills 💻\n• Frontend: React, JavaScript, HTML, CSS\n• Backend: Laravel (PHP), Node.js (Express), Python (FastAPI)\n• Databases: MySQL, MongoDB, PostgreSQL\n• Tools: Docker, Git & GitHub, REST APIs, JWT auth, WebSockets, automated tests (Jest, PHPUnit, Pytest)\nHe also speaks good English, French and Darija.",
+        "His stack: React + JavaScript on the frontend, Laravel / Node.js / Python on the backend, MySQL & MongoDB for data, plus Docker and Git. Ask me about a specific technology!"
+      ],
+      "suggestions": [
+        "Does he know React?",
+        "Does he know Laravel?",
+        "Show me his projects",
+        "Why should we hire him?"
+      ],
+      "tag": "skills"
+    },
+    {
+      "patterns": [
+        "frontend skills",
+        "does he know react",
+        "react experience",
+        "javascript skills",
+        "front end",
+        "il connait react",
+        "competences frontend",
+        "kay3ref react",
+        "ui design skills",
+        "css skills",
+        "frontend development",
+        "react frontend",
+        "user interface skills",
+        "interface design"
+      ],
+      "responses": [
+        "Yes! React is one of Ismail's main skills ⚛️ He built ShopHub, Bookora and FlowBoard frontends with React + Vite, plus dashboards in vanilla JavaScript (rental car dashboard with full CRUD). He likes minimal, professional navy/blue designs with real photos."
+      ],
+      "suggestions": [
+        "Tell me about ShopHub",
+        "Backend skills?",
+        "Show me his projects"
+      ],
+      "tag": "frontend"
+    },
+    {
+      "patterns": [
+        "backend skills",
+        "does he know laravel",
+        "laravel experience",
+        "node js experience",
+        "python skills",
+        "api development",
+        "back end",
+        "il connait laravel",
+        "competences backend",
+        "kay3ref laravel",
+        "php skills",
+        "server side",
+        "backend development",
+        "server side development",
+        "api backend",
+        "laravel backend"
+      ],
+      "responses": [
+        "Ismail's backend is strong 🔧 Laravel (ShopHub & Bookora APIs with Sanctum auth), Node.js/Express (DevTasks REST API with 45 tests, FlowBoard real-time WebSockets), and Python/FastAPI — including the TF-IDF engine powering me! He designs MySQL schemas, JWT auth, validation and automated tests."
+      ],
+      "suggestions": [
+        "Tell me about DevTasks",
+        "Database skills?",
+        "Show me his projects"
+      ],
+      "tag": "backend"
+    },
+    {
+      "patterns": [
+        "database skills",
+        "does he know mysql",
+        "mysql experience",
+        "mongodb",
+        "sql skills",
+        "bases de donnees",
+        "il connait mysql",
+        "kay3ref mysql",
+        "data modeling",
+        "mongodb database",
+        "mysql database",
+        "database design",
+        "sql database"
+      ],
+      "responses": [
+        "Databases 🗄️ MySQL is his main one — he designed schemas for ShopHub, Bookora, DevTasks and a school-management project (30 students, 122 enrollments, JOINs and aggregates). He also uses MongoDB and PostgreSQL (his multi-workspace CRM runs on PostgreSQL)."
+      ],
+      "suggestions": [
+        "Tell me about the CRM",
+        "Show me his projects",
+        "What are his skills?"
+      ],
+      "tag": "databases"
+    },
+    {
+      "patterns": [
+        "show me his projects",
+        "his projects",
+        "projects",
+        "portfolio projects",
+        "what has he built",
+        "what did he build",
+        "ses projets",
+        "montre moi ses projets",
+        "ach bna",
+        "chnou les projets dyalou",
+        "github projects",
+        "list projects",
+        "realisations",
+        "portfolio work",
+        "his work projects",
+        "built projects list"
+      ],
+      "responses": [
+        "Ismail has built 10+ projects 🚀 Highlights:\n• ShopHub — e-commerce (React + Laravel + MySQL)\n• Bookora — hotel booking system (Laravel + React)\n• FlowBoard — real-time Kanban + chat (React + Node WebSockets)\n• DevTasks — REST API with 45 tests (Node + MySQL)\n• Multi-CRM Dashboard — React + Express + PostgreSQL, live on Vercel/Railway\n• Rental Car Dashboard, MySQL School Management, Python to-do, calculator… and me, Nova!\nAll on github.com/ISMAILAITTALEB with live demos. Ask about any of them!",
+        "His GitHub (ISMAILAITTALEB) has 10+ public projects with live demos: ShopHub, Bookora, FlowBoard, DevTasks, a multi-user CRM, rental dashboard, school management and more. Which one do you want to hear about?"
+      ],
+      "suggestions": [
+        "Tell me about ShopHub",
+        "Tell me about Bookora",
+        "What is his best project?",
+        "GitHub link?"
+      ],
+      "tag": "projects"
+    },
+    {
+      "patterns": [
+        "what is his best project",
+        "best project",
+        "biggest project",
+        "most impressive project",
+        "meilleur projet",
+        "son meilleur projet",
+        "ahsen projet",
+        "flagship project",
+        "main project",
+        "most impressive work",
+        "his flagship work",
+        "biggest achievement project"
+      ],
+      "responses": [
+        "His biggest project is ShopHub 🛒 — a complete e-commerce platform: React storefront with cart & checkout, Laravel Sanctum API with admin/customer roles, MySQL with 24 products, 30 orders, reviews, dashboard analytics and 10 backend tests. Bookora (hotel booking with availability logic) and the live multi-workspace CRM are close seconds!"
+      ],
+      "suggestions": [
+        "Tell me about Bookora",
+        "Tell me about the CRM",
+        "GitHub link?"
+      ],
+      "tag": "best_project"
+    },
+    {
+      "patterns": [
+        "tell me about shophub",
+        "shophub",
+        "ecommerce project",
+        "online store project",
+        "projet e-commerce",
+        "boutique en ligne",
+        "ecommerce store",
+        "online shop project",
+        "shopping website"
+      ],
+      "responses": [
+        "ShopHub 🛒 React + Laravel + MySQL e-commerce: product catalog with real photos, cart, checkout, orders, reviews, admin dashboard with revenue charts, Sanctum auth with roles. Seeded with 24 products and 30 orders. Live demo: ismailaittaleb.github.io/shophub-react-laravel-mysql — code: github.com/ISMAILAITTALEB/shophub-react-laravel-mysql"
+      ],
+      "suggestions": [
+        "Tell me about Bookora",
+        "Show me his projects",
+        "GitHub link?"
+      ],
+      "tag": "project_shophub"
+    },
+    {
+      "patterns": [
+        "tell me about bookora",
+        "bookora",
+        "booking system",
+        "hotel booking",
+        "reservation hotel",
+        "systeme de reservation"
+      ],
+      "responses": [
+        "Bookora 🏨 Hotel booking system (Laravel + React + MySQL): 12 rooms with photos, real availability/overlap logic, booking calendar, guest reviews, admin dashboard. 36 seeded bookings, 10 backend tests. Live: ismailaittaleb.github.io/bookora-booking-system"
+      ],
+      "suggestions": [
+        "Tell me about FlowBoard",
+        "Show me his projects"
+      ],
+      "tag": "project_bookora"
+    },
+    {
+      "patterns": [
+        "tell me about flowboard",
+        "flowboard",
+        "real time project",
+        "kanban board",
+        "chat project",
+        "websockets project",
+        "tableau kanban",
+        "projet temps reel",
+        "real time chat",
+        "kanban chat board",
+        "team chat board"
+      ],
+      "responses": [
+        "FlowBoard ⚡ Real-time Kanban board + team chat (React + Node.js native WebSockets, no Socket.io): drag & drop cards, typing indicators, online presence, live events broadcast to the whole team. 28 tests including WebSocket integration tests. Live: ismailaittaleb.github.io/flowboard-realtime"
+      ],
+      "suggestions": [
+        "Tell me about DevTasks",
+        "Show me his projects"
+      ],
+      "tag": "project_flowboard"
+    },
+    {
+      "patterns": [
+        "tell me about devtasks",
+        "devtasks",
+        "rest api project",
+        "api with tests",
+        "node api",
+        "projet api rest"
+      ],
+      "responses": [
+        "DevTasks 🔧 Production-style REST API (Node.js + Express + MySQL): JWT auth, projects/tasks/comments, filters, pagination, Swagger docs — and 45 automated tests with 95.6% coverage. Live explorer: ismailaittaleb.github.io/devtasks-rest-api"
+      ],
+      "suggestions": [
+        "Tell me about the CRM",
+        "Show me his projects"
+      ],
+      "tag": "project_devtasks"
+    },
+    {
+      "patterns": [
+        "tell me about the crm",
+        "crm dashboard",
+        "crm project",
+        "multi crm",
+        "customer management",
+        "projet crm"
+      ],
+      "responses": [
+        "Multi-CRM Dashboard 📊 Multi-user, multi-workspace CRM: React frontend on Vercel, Express API + PostgreSQL on Railway — companies, contacts, deals pipeline, tasks, activities, role-based workspaces. It's fully deployed and live: multi-crm-dashboard.vercel.app (demo login on the page)."
+      ],
+      "suggestions": [
+        "Show me his projects",
+        "Why should we hire him?"
+      ],
+      "tag": "project_crm"
+    },
+    {
+      "patterns": [
+        "is he available for an internship",
+        "internship",
+        "looking for internship",
+        "stage",
+        "recherche de stage",
+        "stage pfe",
+        "kay9elleb 3la stage",
+        "bgha stage",
+        "internship availability",
+        "pfe internship",
+        "does he want an internship",
+        "internship opportunity",
+        "offer an internship",
+        "stage opportunity"
+      ],
+      "responses": [
+        "Yes! 🎯 Ismail is looking for a 6-week PFE internship in Casablanca starting 18 January 2027, as part of his OFPPT Full Stack program at ISGI. He's available for frontend, backend or full-stack work. Contact: aittalebismail14@gmail.com",
+        "He is actively looking for his PFE internship: 6 weeks, Casablanca, from 18 January 2027. Full-stack development (React/Laravel/Node/Python). Email him at aittalebismail14@gmail.com 📩"
+      ],
+      "suggestions": [
+        "When can he start?",
+        "How can I contact him?",
+        "Why should we hire him?",
+        "Can I see his CV?"
+      ],
+      "tag": "internship"
+    },
+    {
+      "patterns": [
+        "when can he start",
+        "when is he available",
+        "availability",
+        "start date",
+        "disponibilite",
+        "quand peut il commencer",
+        "imta y9der ybda",
+        "available from",
+        "free from when"
+      ],
+      "responses": [
+        "Ismail can start his internship on 18 January 2027 📅 for 6 weeks (PFE), in Casablanca. For other opportunities, email aittalebismail14@gmail.com to discuss."
+      ],
+      "suggestions": [
+        "Is he available for an internship?",
+        "How can I contact him?"
+      ],
+      "tag": "availability"
+    },
+    {
+      "patterns": [
+        "his education",
+        "where does he study",
+        "education",
+        "university",
+        "school",
+        "ofppt",
+        "isgi",
+        "ses etudes",
+        "ou etudie t il",
+        "fin kay9ra",
+        "diploma",
+        "degree",
+        "formation",
+        "ofppt diploma",
+        "his diploma",
+        "isgi school",
+        "studying at isgi",
+        "student at ofppt"
+      ],
+      "responses": [
+        "Ismail studies at ISGI Casablanca 🎓 — 2nd year OFPPT Développement digital, Full Stack option. His training covers web development front to back: React, Laravel, Node.js, Python, databases and project work like the 10+ projects on his GitHub."
+      ],
+      "suggestions": [
+        "What are his skills?",
+        "Is he available for an internship?",
+        "Show me his projects"
+      ],
+      "tag": "education"
+    },
+    {
+      "patterns": [
+        "how can i contact him",
+        "contact",
+        "his email",
+        "email address",
+        "phone",
+        "reach him",
+        "comment le contacter",
+        "son email",
+        "kifach ntasel bih",
+        "contact info",
+        "coordonnees",
+        "phone number",
+        "contact details",
+        "email him",
+        "send him an email"
+      ],
+      "responses": [
+        "You can reach Ismail at 📩 aittalebismail14@gmail.com\n• LinkedIn: linkedin.com/in/ismail-ait-taleb-299803299\n• GitHub: github.com/ISMAILAITTALEB\nHe replies quickly, especially about internship opportunities!",
+        "Email: aittalebismail14@gmail.com · LinkedIn: linkedin.com/in/ismail-ait-taleb-299803299 · GitHub: github.com/ISMAILAITTALEB"
+      ],
+      "suggestions": [
+        "GitHub link?",
+        "LinkedIn?",
+        "Is he available for an internship?"
+      ],
+      "tag": "contact"
+    },
+    {
+      "patterns": [
+        "github link",
+        "his github",
+        "github profile",
+        "github",
+        "lien github",
+        "son github",
+        "github dyalou",
+        "source code"
+      ],
+      "responses": [
+        "GitHub 🐙 github.com/ISMAILAITTALEB — 10+ public repos, most with live demos: ShopHub, Bookora, FlowBoard, DevTasks, CRM, rental dashboard, school management, and this chatbot!"
+      ],
+      "suggestions": [
+        "Show me his projects",
+        "LinkedIn?",
+        "How can I contact him?"
+      ],
+      "tag": "github"
+    },
+    {
+      "patterns": [
+        "linkedin",
+        "linkedin profile",
+        "his linkedin",
+        "lien linkedin",
+        "son linkedin"
+      ],
+      "responses": [
+        "LinkedIn 💼 linkedin.com/in/ismail-ait-taleb-299803299 — feel free to connect and message him about internship opportunities!"
+      ],
+      "suggestions": [
+        "How can I contact him?",
+        "GitHub link?"
+      ],
+      "tag": "linkedin"
+    },
+    {
+      "patterns": [
+        "can i see his cv",
+        "his cv",
+        "resume",
+        "curriculum vitae",
+        "son cv",
+        "cv dyalou",
+        "send cv",
+        "download cv"
+      ],
+      "responses": [
+        "Ismail has a one-page CV ready 📄 Email him at aittalebismail14@gmail.com and he'll send it right away — or check his LinkedIn: linkedin.com/in/ismail-ait-taleb-299803299"
+      ],
+      "suggestions": [
+        "How can I contact him?",
+        "Is he available for an internship?"
+      ],
+      "tag": "cv"
+    },
+    {
+      "patterns": [
+        "his experience",
+        "work experience",
+        "professional experience",
+        "does he have experience",
+        "son experience",
+        "experience professionnelle",
+        "khdem 9bel",
+        "years of experience",
+        "professional background",
+        "work background",
+        "his background experience"
+      ],
+      "responses": [
+        "Ismail is a 2nd-year student, so his experience is project-based — but it's serious: 10+ complete applications with auth, databases, tests and live deployments (e-commerce, booking, real-time chat, CRM on Vercel/Railway). The PFE internship from 18 January 2027 will be his first professional role, and he's ready for it. 💪"
+      ],
+      "suggestions": [
+        "Show me his projects",
+        "Why should we hire him?",
+        "Is he available for an internship?"
+      ],
+      "tag": "experience"
+    },
+    {
+      "patterns": [
+        "what languages does he speak",
+        "spoken languages",
+        "does he speak english",
+        "does he speak french",
+        "langues parlees",
+        "il parle anglais",
+        "kayhder anglais",
+        "english level"
+      ],
+      "responses": [
+        "Ismail speaks Darija/Arabic 🇲🇦, French, and good English — he can work and communicate in all three. (I understand English, French and a bit of Darija too — try me!)"
+      ],
+      "suggestions": [
+        "Who is Ismail?",
+        "What are his skills?"
+      ],
+      "tag": "languages_spoken"
+    },
+    {
+      "patterns": [
+        "why should we hire him",
+        "why hire ismail",
+        "his strengths",
+        "why choose him",
+        "pourquoi le recruter",
+        "ses points forts",
+        "3lach nkhdmouh",
+        "what makes him different",
+        "qualities",
+        "why choose ismail",
+        "his qualities strengths",
+        "good candidate why"
+      ],
+      "responses": [
+        "Why Ismail? 🚀\n• He ships complete products — frontend, backend, database, tests, deployment (Vercel/Railway/GitHub Pages)\n• 10+ public projects with live demos, not just tutorials\n• Tests his code (45 tests on DevTasks, 95.6% coverage)\n• Learns fast: React, Laravel, Node, Python, WebSockets, and now AI/NLP with me!\n• Communicates in English, French and Darija\nGive him a real task and he'll deliver."
+      ],
+      "suggestions": [
+        "Show me his projects",
+        "Is he available for an internship?",
+        "How can I contact him?"
+      ],
+      "tag": "hire_why"
+    },
+    {
+      "patterns": [
+        "salary expectations",
+        "how much does he want",
+        "his salary",
+        "pretentions salariales",
+        "combien il veut",
+        "ch7al bgha",
+        "expected pay",
+        "compensation",
+        "expected salary",
+        "salary compensation",
+        "pay expectations",
+        "monthly salary"
+      ],
+      "responses": [
+        "For his PFE internship, Ismail's priority is learning and contributing to a real team 🙏 Compensation can be discussed directly with him: aittalebismail14@gmail.com"
+      ],
+      "suggestions": [
+        "Is he available for an internship?",
+        "How can I contact him?"
+      ],
+      "tag": "salary"
+    },
+    {
+      "patterns": [
+        "where is he located",
+        "where does he live",
+        "his location",
+        "based in",
+        "ou habite t il",
+        "fin saken",
+        "casablanca",
+        "city",
+        "remote work",
+        "travail a distance",
+        "which city",
+        "city in morocco",
+        "located in casablanca",
+        "remote or onsite"
+      ],
+      "responses": [
+        "Ismail is based in Casablanca, Morocco 🇲🇦 and studies at ISGI Casablanca. His PFE internship search is focused on Casablanca; for remote collaboration, ask him at aittalebismail14@gmail.com."
+      ],
+      "suggestions": [
+        "Is he available for an internship?",
+        "How can I contact him?"
+      ],
+      "tag": "location"
+    },
+    {
+      "patterns": [
+        "what is react",
+        "explain react",
+        "how does react work",
+        "c est quoi react",
+        "react hooks",
+        "learn react",
+        "react library",
+        "react components",
+        "what is react library"
+      ],
+      "responses": [
+        "React ⚛️ is a JavaScript library for building user interfaces with reusable components and state. Ismail uses it with Vite for ShopHub, Bookora and FlowBoard. Want to see those projects?"
+      ],
+      "suggestions": [
+        "Tell me about ShopHub",
+        "What are his skills?"
+      ],
+      "tag": "programming_react"
+    },
+    {
+      "patterns": [
+        "what is laravel",
+        "explain laravel",
+        "how does laravel work",
+        "c est quoi laravel",
+        "php framework",
+        "learn laravel",
+        "laravel framework",
+        "laravel php framework",
+        "what is laravel framework"
+      ],
+      "responses": [
+        "Laravel 🐘 is the most popular PHP framework: routing, Eloquent ORM, migrations, Sanctum auth. Ismail built the ShopHub and Bookora APIs with it, with tests. Want details on those?"
+      ],
+      "suggestions": [
+        "Tell me about Bookora",
+        "Backend skills?"
+      ],
+      "tag": "programming_laravel"
+    },
+    {
+      "patterns": [
+        "what is python",
+        "explain python",
+        "how does python work",
+        "c est quoi python",
+        "learn python",
+        "python ai",
+        "machine learning",
+        "python language",
+        "python programming",
+        "what is python language"
+      ],
+      "responses": [
+        "Python 🐍 is a versatile language for web APIs, automation, data and AI. In fact, my brain is Python: a TF-IDF + cosine-similarity intent classifier Ismail built — no external AI API! He also uses FastAPI and Pytest."
+      ],
+      "suggestions": [
+        "How do you work?",
+        "What are his skills?"
+      ],
+      "tag": "programming_python"
+    },
+    {
+      "patterns": [
+        "what is mysql",
+        "explain mysql",
+        "sql queries",
+        "c est quoi mysql",
+        "relational database",
+        "learn sql",
+        "mysql database queries",
+        "sql language",
+        "what is sql"
+      ],
+      "responses": [
+        "MySQL 🗄️ is a relational database using SQL: tables, foreign keys, JOINs, GROUP BY. Ismail designed MySQL schemas for ShopHub, Bookora and a school-management system with 122 enrollments."
+      ],
+      "suggestions": [
+        "Database skills?",
+        "Show me his projects"
+      ],
+      "tag": "programming_mysql"
+    },
+    {
+      "patterns": [
+        "how do you work",
+        "how does this chatbot work",
+        "are you ai",
+        "are you a robot",
+        "your brain",
+        "comment tu fonctionnes",
+        "tu es une ia",
+        "kifach khdam",
+        "what model are you",
+        "chatgpt",
+        "what ai model",
+        "how were you built",
+        "your technology",
+        "nova how do you work"
+      ],
+      "responses": [
+        "I'm Nova 🤖 built by Ismail in Python. My brain: TF-IDF vectorization + cosine similarity over 30+ intents (150+ example phrases in English, French and Darija), with context memory for follow-ups and entity extraction. No external AI API — pure Python NLP, served by FastAPI. My intent accuracy is measured with a holdout evaluation script in the repo!"
+      ],
+      "suggestions": [
+        "Show me his projects",
+        "What are his skills?",
+        "Tell me a joke"
+      ],
+      "tag": "how_bot_works"
+    },
+    {
+      "patterns": [
+        "tell me a joke",
+        "joke",
+        "make me laugh",
+        "raconte une blague",
+        "blague",
+        "gol liya nokta",
+        "funny",
+        "funny joke",
+        "make me laugh please",
+        "another joke"
+      ],
+      "responses": [
+        "Why do programmers prefer dark mode? Because light attracts bugs 🐛😄",
+        "There are only 10 types of people: those who understand binary and those who don't 😄",
+        "Why did the developer go broke? Because he used up all his cache 💸😄",
+        "A SQL query walks into a bar, sees two tables and asks… 'Mind if I JOIN you?' 😄"
+      ],
+      "suggestions": [
+        "Show me his projects",
+        "Who is Ismail?",
+        "Tell me a joke"
+      ],
+      "tag": "joke"
+    },
+    {
+      "patterns": [
+        "thank you",
+        "thanks",
+        "merci",
+        "merci beaucoup",
+        "choukran",
+        "barak allah fik",
+        "great job",
+        "well done",
+        "bravo",
+        "thanks a lot",
+        "thank you nova",
+        "bravo ismail"
+      ],
+      "responses": [
+        "You're welcome! 😊 Anything else about Ismail — projects, skills, internship?",
+        "Choukran! 🙏 Want to see his projects or contact info?"
+      ],
+      "suggestions": [
+        "Show me his projects",
+        "How can I contact him?"
+      ],
+      "tag": "thanks"
+    },
+    {
+      "patterns": [
+        "help",
+        "what can you do",
+        "options",
+        "menu",
+        "aide",
+        "que peux tu faire",
+        "ach t9der dir",
+        "commands",
+        "help me",
+        "show options",
+        "what can nova do"
+      ],
+      "responses": [
+        "I can tell you about Ismail's skills, projects (ShopHub, Bookora, FlowBoard, DevTasks, CRM…), education, internship availability and contact info — in English, French or Darija. I also answer basic programming questions and tell jokes 😄 Try the suggestion chips below!"
+      ],
+      "suggestions": [
+        "Who is Ismail?",
+        "Show me his projects",
+        "Is he available for an internship?",
+        "Tell me a joke"
+      ],
+      "tag": "help"
+    },
+    {
+      "patterns": [
+        "how old is he",
+        "his age",
+        "quel age a t il",
+        "ch7al f 3omrou",
+        "age"
+      ],
+      "responses": [
+        "Ismail is a 2nd-year OFPPT student at ISGI Casablanca 🎓 For personal details, it's best to ask him directly: aittalebismail14@gmail.com"
+      ],
+      "suggestions": [
+        "Who is Ismail?",
+        "His education?"
+      ],
+      "tag": "age"
+    }
+  ]
+}
