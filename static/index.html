@@ -7,138 +7,173 @@
 <meta name="description" content="Nova is a Python AI chatbot (TF-IDF intent classification, EN/FR/Darija) that answers questions about Ismail Ait taleb's skills, projects and internship availability.">
 <style>
   :root{
-    --navy:#0b1f3a; --navy2:#12305c; --blue:#2563eb; --sky:#38bdf8;
-    --bg:#eef2f7; --card:#ffffff; --text:#16233a; --muted:#64748b;
-    --border:#dbe4f0; --bubble-bot:#ffffff; --bubble-user:#1d4ed8;
-    --shadow:0 10px 30px rgba(11,31,58,.10);
+    --ivory:#F6F3EC; --paper:#FBF9F4; --ink:#111318; --navy:#1B2A6B;
+    --muted:rgba(17,19,24,.58); --hair:rgba(17,19,24,.14);
+    --serif:"Fraunces","Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);color:var(--text);display:flex;justify-content:center}
-  .app{display:flex;width:100%;max-width:1180px;height:100dvh;background:var(--card);
-    box-shadow:var(--shadow)}
+  body{font-family:var(--sans);background:var(--ivory);color:var(--ink);
+    -webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  ::selection{background:var(--navy);color:var(--ivory)}
+  .app{display:flex;flex-direction:column;width:100%;height:100dvh}
+  /* ---------- Marquee ---------- */
+  .ticker{flex:none;overflow:hidden;border-bottom:1px solid var(--ink);padding:9px 0;background:var(--ivory)}
+  .ticker-track{display:flex;width:max-content;animation:tick 32s linear infinite}
+  .ticker-track span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    white-space:nowrap;padding-right:14px}
+  .ticker-track em{font-family:var(--serif);font-style:italic;text-transform:none;
+    letter-spacing:0;font-size:14px;color:var(--navy)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  .shell{flex:1;display:flex;min-height:0;max-width:1440px;width:100%;margin:0 auto}
   /* ---------- Sidebar ---------- */
-  .sidebar{width:320px;flex:0 0 320px;background:linear-gradient(180deg,var(--navy),var(--navy2));
-    color:#e8effa;display:flex;flex-direction:column;overflow-y:auto;padding:26px 22px;gap:20px}
-  .profile{text-align:center}
-  .avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:flex;
-    align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff;
-    background:linear-gradient(135deg,var(--blue),var(--sky));
-    border:3px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.35)}
-  .profile h1{font-size:21px;letter-spacing:.2px}
-  .profile p{color:#a9bedd;font-size:13px;margin-top:4px;line-height:1.45}
-  .badge{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;
-    background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.5);
-    color:#bae6fd;font-size:12px;font-weight:600}
-  .side h2{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:#8fb0dd;margin-bottom:10px}
+  .sidebar{width:340px;flex:0 0 340px;border-right:1px solid var(--hair);
+    display:flex;flex-direction:column;overflow-y:auto;padding:34px 30px 26px;gap:30px;
+    animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+  .profile .avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-family:var(--serif);font-size:22px;font-style:italic;
+    background:var(--ink);color:var(--ivory);margin:16px 0 18px}
+  .profile h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.4vw,2.7rem);
+    line-height:1.02;letter-spacing:-.01em}
+  .profile h1 em{font-style:italic;color:var(--navy)}
+  .profile p{color:var(--muted);font-size:13.5px;margin-top:10px;line-height:1.55}
+  .badge{display:inline-block;margin-top:16px;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--ink);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .side{border-top:1px solid var(--hair);padding-top:18px}
+  .side h2{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;
+    color:var(--muted);margin-bottom:14px;display:flex;gap:10px;align-items:baseline}
+  .side h2 b{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--navy);letter-spacing:0}
   .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.09);
-    border:1px solid rgba(255,255,255,.18);font-size:12.5px;cursor:pointer;transition:.15s}
-  .chip:hover{background:rgba(56,189,248,.25);border-color:var(--sky)}
-  .project{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:12px;
-    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
-    margin-bottom:8px;cursor:pointer;transition:.15s;text-align:left;width:100%;color:inherit;font:inherit}
-  .project:hover{background:rgba(56,189,248,.16);transform:translateX(2px)}
-  .project .icon{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:flex;
-    align-items:center;justify-content:center;font-size:19px;
-    background:linear-gradient(135deg,var(--blue),var(--sky))}
-  .project b{font-size:14px;display:block}
-  .project span{font-size:12px;color:#a9bedd}
-  .links{display:flex;flex-direction:column;gap:7px;font-size:13.5px}
-  .links a{color:#bae6fd;text-decoration:none}
-  .links a:hover{text-decoration:underline}
-  .side-foot{margin-top:auto;font-size:11.5px;color:#7d97bd;line-height:1.5}
+  .chip{padding:6px 13px;border-radius:999px;border:1px solid var(--hair);background:transparent;
+    font-size:12.5px;font-weight:550;cursor:pointer;transition:.18s}
+  .chip:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink);transform:translateY(-1px)}
+  .project{display:flex;gap:14px;align-items:center;padding:13px 2px;width:100%;
+    background:none;border:none;border-bottom:1px solid var(--hair);
+    cursor:pointer;transition:.18s;text-align:left;color:inherit;font:inherit}
+  .project:first-child{border-top:1px solid var(--hair)}
+  .project:hover{padding-left:8px}
+  .project:hover b{color:var(--navy)}
+  .project .icon{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--hair);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:15px;filter:grayscale(1)}
+  .project b{font-family:var(--serif);font-weight:550;font-size:17px;display:block;transition:.18s}
+  .project span{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .links{display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+  .links a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;width:fit-content}
+  .links a:hover{color:var(--navy);border-bottom-color:var(--navy)}
+  .side-foot{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.65;
+    border-top:1px solid var(--hair);padding-top:16px}
+  .side-foot b{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink)}
   /* ---------- Chat ---------- */
-  .chat{flex:1;display:flex;flex-direction:column;min-width:0;background:#f6f9fc}
-  .chat-head{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;
-    padding:15px 22px;display:flex;align-items:center;gap:13px}
-  .nova-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
-    justify-content:center;font-size:21px;background:linear-gradient(135deg,var(--blue),var(--sky));
-    border:2px solid rgba(255,255,255,.4)}
-  .chat-head h2{font-size:17px}
-  .chat-head p{font-size:12.5px;color:#a9bedd}
-  .online{width:9px;height:9px;border-radius:50%;background:#38bdf8;display:inline-block;margin-right:5px}
-  .engine{margin-left:auto;font-size:11.5px;padding:5px 11px;border-radius:999px;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);white-space:nowrap}
-  .messages{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
-  .msg{max-width:78%;display:flex;flex-direction:column;gap:5px;animation:pop .22s ease}
-  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .chat{flex:1;display:flex;flex-direction:column;min-width:0;animation:rise .7s .08s cubic-bezier(.2,.7,.2,1) both}
+  .chat-head{padding:30px clamp(22px,4vw,52px) 20px;border-bottom:1px solid var(--hair);
+    display:flex;align-items:flex-end;gap:18px}
+  .nova-avatar{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+    font-style:italic;font-size:24px;color:var(--navy)}
+  .chat-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6vw,4.6rem);
+    line-height:.95;letter-spacing:-.015em}
+  .chat-head h2 em{font-style:italic;color:var(--navy)}
+  .chat-head p{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin-top:8px}
+  .online{width:7px;height:7px;border-radius:50%;background:var(--navy);display:inline-block;margin-right:7px}
+  .engine{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--hair);white-space:nowrap}
+  .messages{flex:1;overflow-y:auto;padding:30px clamp(22px,4vw,52px);
+    display:flex;flex-direction:column;gap:20px}
+  .msg{max-width:72%;display:flex;flex-direction:column;gap:7px;animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .msg.user{align-self:flex-end;align-items:flex-end}
   .msg.bot{align-self:flex-start}
-  .bubble{padding:12px 16px;border-radius:18px;line-height:1.55;font-size:15px;
-    white-space:pre-wrap;word-break:break-word}
-  .msg.bot .bubble{background:var(--bubble-bot);border:1px solid var(--border);
-    border-bottom-left-radius:5px;box-shadow:0 3px 10px rgba(11,31,58,.06)}
-  .msg.user .bubble{background:linear-gradient(135deg,var(--bubble-user),var(--blue));
-    color:#fff;border-bottom-right-radius:5px}
-  .bubble a{color:var(--blue);font-weight:600}
-  .msg.user .bubble a{color:#dbeafe}
-  .meta{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted)}
-  .intent-badge{background:#e0ebfd;color:#1e40af;border:1px solid #bcd3fb;
-    padding:2px 8px;border-radius:999px;font-weight:600}
-  .conf-bar{width:52px;height:5px;border-radius:99px;background:#dbe4f0;overflow:hidden}
-  .conf-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--sky))}
-  .typing{display:none;align-self:flex-start;background:var(--bubble-bot);
-    border:1px solid var(--border);border-radius:18px;border-bottom-left-radius:5px;
-    padding:13px 17px;gap:5px}
+  .bubble{padding:16px 20px;line-height:1.6;font-size:15px;white-space:pre-wrap;word-break:break-word}
+  .msg.bot .bubble{font-family:var(--serif);font-size:17px;background:var(--paper);
+    border:1px solid var(--hair);border-radius:4px 22px 22px 22px}
+  .msg.user .bubble{background:var(--ink);color:var(--ivory);border-radius:22px 4px 22px 22px}
+  .bubble a{color:var(--navy);font-weight:600;text-underline-offset:3px}
+  .msg.user .bubble a{color:#B9C4EE}
+  .meta{display:flex;gap:8px;align-items:center;font-size:10px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .intent-badge{border:1px solid var(--hair);color:var(--navy);padding:3px 9px;border-radius:999px}
+  .conf-bar{width:52px;height:2px;background:var(--hair);overflow:hidden}
+  .conf-fill{height:100%;background:var(--navy)}
+  .typing{display:none;align-self:flex-start;margin:0 clamp(22px,4vw,52px);
+    background:var(--paper);border:1px solid var(--hair);border-radius:4px 22px 22px 22px;
+    padding:15px 19px;gap:5px}
   .typing.on{display:flex}
-  .typing i{width:8px;height:8px;border-radius:50%;background:#93b4e6;animation:blink 1.1s infinite}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--navy);animation:blink 1.1s infinite}
   .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
   @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-  .suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:4px 22px 12px}
-  .sugg{padding:8px 14px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);
-    background:#fff;font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s}
-  .sugg:hover{background:var(--blue);color:#fff}
-  .composer{display:flex;gap:10px;padding:14px 18px;background:#fff;border-top:1px solid var(--border)}
-  .composer input{flex:1;padding:13px 17px;border:1.5px solid var(--border);border-radius:999px;
-    font-size:15px;outline:none;min-width:0}
-  .composer input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-  .composer button{width:50px;height:50px;flex:0 0 50px;border:none;border-radius:50%;cursor:pointer;
-    background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;font-size:20px;
-    display:flex;align-items:center;justify-content:center;transition:.15s}
-  .composer button:hover{transform:scale(1.06)}
-  @media (max-width:820px){
+  .suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:6px clamp(22px,4vw,52px) 14px}
+  .sugg{padding:9px 16px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);
+    background:transparent;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.18s}
+  .sugg:hover{background:var(--navy);border-color:var(--navy);color:var(--ivory);transform:translateY(-1px)}
+  .composer{display:flex;gap:12px;padding:16px clamp(22px,4vw,52px) 26px;
+    border-top:1px solid var(--hair);align-items:center}
+  .composer input{flex:1;padding:16px 22px;border:1px solid var(--hair);border-radius:999px;
+    background:var(--paper);font-family:var(--serif);font-style:italic;font-size:16.5px;
+    color:var(--ink);outline:none;min-width:0;transition:.18s}
+  .composer input::placeholder{color:var(--muted)}
+  .composer input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(27,42,107,.12)}
+  .composer button{width:54px;height:54px;flex:0 0 54px;border:1px solid var(--ink);border-radius:50%;
+    cursor:pointer;background:var(--ink);color:var(--ivory);font-size:19px;
+    display:flex;align-items:center;justify-content:center;transition:.18s}
+  .composer button:hover{background:var(--navy);border-color:var(--navy);transform:rotate(-8deg) scale(1.05)}
+  @media (max-width:860px){
     .sidebar{display:none}
-    .msg{max-width:90%}
+    .msg{max-width:92%}
     .engine{display:none}
+    .chat-head{padding-top:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .ticker-track{animation:none}
   }
 </style>
 </head>
 <body>
 <div class="app">
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>Ask <em>Nova</em> — Skills · Projects · Internship · Contact — English / Français / Darija — Casablanca, Morocco —&nbsp;</span>
+    <span>Ask <em>Nova</em> — Skills · Projects · Internship · Contact — English / Français / Darija — Casablanca, Morocco —&nbsp;</span>
+  </div></div>
+  <div class="shell">
   <aside class="sidebar">
     <div class="profile">
+      <p class="eyebrow">The Portfolio, in Conversation</p>
       <div class="avatar">IA</div>
-      <h1>Ismail Ait taleb</h1>
+      <h1>Ismail<br><em>Ait taleb</em></h1>
       <p>Full Stack Developer<br>2nd-year OFPPT · ISGI Casablanca</p>
-      <span class="badge">🎯 PFE internship · 18 Jan 2027 · Casablanca</span>
+      <span class="badge">PFE internship · 18 Jan 2027 · Casablanca</span>
     </div>
     <div class="side">
-      <h2>Skills — tap to ask</h2>
+      <h2><b>01</b> Skills — tap to ask</h2>
       <div class="chips" id="skillChips"></div>
     </div>
     <div class="side">
-      <h2>Projects — tap to ask</h2>
+      <h2><b>02</b> Projects — tap to ask</h2>
       <div id="projectList"></div>
     </div>
     <div class="side links">
-      <h2>Contact</h2>
-      <a href="mailto:aittalebismail14@gmail.com">✉️ aittalebismail14@gmail.com</a>
-      <a href="https://github.com/ISMAILAITTALEB" target="_blank" rel="noopener">🐙 github.com/ISMAILAITTALEB</a>
-      <a href="https://www.linkedin.com/in/ismail-ait-taleb-299803299/" target="_blank" rel="noopener">💼 LinkedIn profile</a>
+      <h2><b>03</b> Contact</h2>
+      <a href="mailto:aittalebismail14@gmail.com">aittalebismail14@gmail.com</a>
+      <a href="https://github.com/ISMAILAITTALEB" target="_blank" rel="noopener">github.com/ISMAILAITTALEB</a>
+      <a href="https://www.linkedin.com/in/ismail-ait-taleb-299803299/" target="_blank" rel="noopener">LinkedIn profile</a>
     </div>
-    <p class="side-foot">Nova's brain: Python TF-IDF + cosine-similarity intent classifier — 35 intents, 395 patterns, English / French / Darija. No external AI API.</p>
+    <p class="side-foot"><b>Colophon.</b> Nova's brain: Python TF-IDF + cosine-similarity intent classifier — 35 intents, 395 patterns, English / French / Darija. No external AI API.</p>
   </aside>
 
   <main class="chat">
     <header class="chat-head">
-      <div class="nova-avatar">🤖</div>
+      <div class="nova-avatar">N</div>
       <div>
-        <h2>Nova — AI Assistant</h2>
+        <h2><em>Nova</em></h2>
         <p><span class="online"></span>Online · answers in EN / FR / Darija</p>
       </div>
-      <span class="engine" id="engineBadge">🧠 Local JS engine</span>
+      <span class="engine" id="engineBadge">Local JS engine</span>
     </header>
     <div class="messages" id="messages"></div>
     <div class="typing" id="typing"><i></i><i></i><i></i></div>
@@ -149,6 +184,7 @@
       <button type="submit" aria-label="Send">➤</button>
     </form>
   </main>
+  </div>
 </div>
 
 <script>
